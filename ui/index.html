@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>SimplestEditor</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<svg hidden><symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.2v9.6L13 8z" fill="currentColor" stroke-linejoin="round"/></symbol><symbol id="i-pause" viewBox="0 0 16 16"><path d="M5.5 3.5v9M10.5 3.5v9" stroke-width="2.6"/></symbol><symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol><symbol id="i-x" viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></symbol><symbol id="i-grip" viewBox="0 0 16 16"><path d="M6 4h.01M10 4h.01M6 8h.01M10 8h.01M6 12h.01M10 12h.01" stroke-width="2"/></symbol><symbol id="i-cut" viewBox="0 0 16 16"><circle cx="4" cy="4.3" r="1.8"/><circle cx="4" cy="11.7" r="1.8"/><path d="M5.6 5.3L13.5 11.5M5.6 10.7L13.5 4.5"/></symbol><symbol id="i-trash" viewBox="0 0 16 16"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5"/></symbol><symbol id="i-undo" viewBox="0 0 16 16"><path d="M5.5 3.5L3 6l2.5 2.5M3 6h6.5a3.5 3.5 0 010 7H6"/></symbol><symbol id="i-redo" viewBox="0 0 16 16"><path d="M10.5 3.5L13 6l-2.5 2.5M13 6H6.5a3.5 3.5 0 000 7H10"/></symbol><symbol id="i-track" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h5M11.5 9.8v3.6M9.7 11.6h3.6"/></symbol><symbol id="i-crop" viewBox="0 0 16 16"><path d="M4.5 1.5v10h10M1.5 4.5h10v10"/></symbol><symbol id="i-fit" viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1"/><path d="M5.5 6v4M10.5 6v4"/></symbol><symbol id="i-fill" viewBox="0 0 16 16"><rect x="2" y="3.5" width="12" height="9" rx="1" fill="currentColor"/></symbol><symbol id="i-vol" viewBox="0 0 16 16"><path d="M2.5 6.2v3.6h2.3L8 12.5v-9L4.8 6.2zM10.3 6a3 3 0 010 4M12.2 4.3a5.4 5.4 0 010 7.4"/></symbol><symbol id="i-up" viewBox="0 0 16 16"><path d="M8 10.5V2.5M5 5.3l3-2.8 3 2.8M2.8 9.5v4h10.4v-4"/></symbol><symbol id="i-wide" viewBox="0 0 16 16"><path d="M2 8h12M4.5 5.5L2 8l2.5 2.5M11.5 5.5L14 8l-2.5 2.5"/></symbol><symbol id="i-film" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M5 3v10M11 3v10M2 8h12"/></symbol></svg>
+<main>
+  <section id="bin">
+    <div class="bar"><button id="import" class="primary"><svg><use href="#i-plus"/></svg><span>Add media</span></button><button id="new" title="Start over with an empty timeline">New</button></div>
+    <div id="media"></div>
+  </section>
+  <section id="view">
+    <div id="monitor"><div id="stage"></div><div id="box" hidden></div><div id="hint"><div><svg><use href="#i-film"/></svg><p>Drop videos, images or music here</p></div></div></div>
+    <div class="bar" id="controls">
+      <div class="side"><span id="time"></span>
+      <span id="cliptools" hidden>
+        <span id="picture">
+          <button id="crop" title="Crop the picture (C)"><svg><use href="#i-crop"/></svg><span>Crop</span></button>
+          <button id="fit" title="Whole picture visible"><svg><use href="#i-fit"/></svg><span>Fit</span></button>
+          <button id="fill" title="Cover the whole canvas"><svg><use href="#i-fill"/></svg><span>Fill</span></button>
+        </span>
+        <label id="sound" title="Volume of this clip"><svg><use href="#i-vol"/></svg><input type="range" id="vol" min="0" max="1" step="0.01"><output id="volout"></output></label>
+      </span></div>
+      <button id="play" title="Play / pause (Space)"><svg><use href="#i-play"/></svg></button>
+      <div class="side end">
+      <select id="size" title="Canvas size"></select>
+      <select id="fps" title="Frames per second"><option>24<option>25<option>30<option>50<option>60</select>
+      <button id="export" class="primary"><svg><use href="#i-up"/></svg><span>Export</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+<section id="timeline">
+  <div class="bar">
+    <button id="split" title="Cut at the playhead (S)"><svg><use href="#i-cut"/></svg><span>Cut</span></button>
+    <button id="del" title="Delete (Del). Shift+Del also closes the gap"><svg><use href="#i-trash"/></svg><span>Delete</span></button>
+    <button id="undo" title="Undo (Ctrl+Z)"><svg><use href="#i-undo"/></svg></button>
+    <button id="redo" title="Redo (Ctrl+Y)"><svg><use href="#i-redo"/></svg></button>
+    <button id="addtrack"><svg><use href="#i-track"/></svg><span>Add track</span></button>
+    <span class="gap"></span>
+    <label>Zoom <input type="range" id="zoom" min="0" max="1" step="0.001"></label>
+    <button id="zoomfit" title="Show the whole timeline"><svg><use href="#i-wide"/></svg><span>Show all</span></button>
+  </div>
+  <div id="scroll">
+    <div id="inner">
+      <canvas id="ruler" height="24"></canvas>
+      <div id="tracks"></div>
+      <div id="playhead"></div>
+      <div id="snapline" hidden></div>
+    </div>
+  </div>
+</section>
+<div id="modal" hidden><div>
+  <p id="mtext"></p><progress id="mbar" max="1" value="0"></progress>
+  <div class="bar"><button id="mcancel">Cancel</button><button id="mshow" hidden>Show in folder</button></div>
+</div></div>
+<div id="toast" hidden role="status"></div>
+<div id="ghost" hidden></div>
+<script src="app.js"></script>
+</body></html>

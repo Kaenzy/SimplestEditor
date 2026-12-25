@@ -1,0 +1,5 @@
+# Build output (build.ps1, installer.iss)
+app/
+bin/
+obj/
+SimplestEditor-Setup.exe
